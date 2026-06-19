@@ -11,8 +11,8 @@
       "startAt": "2026-06-20T09:00",
       "endAt": "2026-06-20T18:30",
       "status": "pending",
-      "createdAt": "2026-06-19T11:58:22+08:00",
-      "updatedAt": "2026-06-19T11:58:22+08:00"
+      "createdAt": "2026-06-19T12:12:17+08:00",
+      "updatedAt": "2026-06-19T12:12:17+08:00"
     },
     {
       "id": "req-1002",
@@ -24,10 +24,23 @@
       "vehicleType": "厢货",
       "startAt": "2026-06-21T08:30",
       "endAt": "2026-06-21T16:00",
-      "status": "completed",
-      "vehicleId": "veh-003",
-      "createdAt": "2026-06-19T11:58:22+08:00",
-      "updatedAt": "2026-06-19T12:00:28+08:00"
+      "status": "approved",
+      "createdAt": "2026-06-19T12:12:17+08:00",
+      "updatedAt": "2026-06-19T12:12:17+08:00"
+    },
+    {
+      "id": "req-7766a308",
+      "requester": "赵明",
+      "department": "销售一部",
+      "phone": "13800002026",
+      "destination": "昆山客户现场",
+      "purpose": "合同签署与设备验收",
+      "vehicleType": "轿车",
+      "startAt": "2026-06-20T12:00",
+      "endAt": "2026-06-20T16:00",
+      "status": "pending",
+      "createdAt": "2026-06-19T12:18:42+08:00",
+      "updatedAt": "2026-06-19T12:18:42+08:00"
     }
   ],
   "vehicles": [
@@ -37,10 +50,10 @@
       "name": "商务七座",
       "type": "商务车",
       "seats": 7,
-      "status": "maintenance",
+      "status": "available",
       "driver": "周航",
       "mileage": 48200,
-      "updatedAt": "2026-06-19T12:00:02+08:00"
+      "updatedAt": "2026-06-19T12:12:17+08:00"
     },
     {
       "id": "veh-002",
@@ -48,10 +61,10 @@
       "name": "城市轿车",
       "type": "轿车",
       "seats": 5,
-      "status": "available",
+      "status": "maintenance",
       "driver": "李然",
       "mileage": 31540,
-      "updatedAt": "2026-06-19T11:58:22+08:00"
+      "updatedAt": "2026-06-19T12:16:42+08:00"
     },
     {
       "id": "veh-003",
@@ -62,41 +75,33 @@
       "status": "available",
       "driver": "陈路",
       "mileage": 62910,
-      "updatedAt": "2026-06-19T12:00:28+08:00"
+      "updatedAt": "2026-06-19T12:12:17+08:00"
     }
   ],
   "logs": [
     {
-      "id": "log-b6d9578c",
+      "id": "log-fef80e6c",
       "requestId": "req-1001",
       "actor": "系统",
       "action": "created",
       "note": "导入待审批申请",
-      "createdAt": "2026-06-19T11:58:22+08:00"
+      "createdAt": "2026-06-19T12:12:17+08:00"
     },
     {
-      "id": "log-e886d14b",
+      "id": "log-5edcd366",
       "requestId": "req-1002",
       "actor": "车队主管",
       "action": "approved",
       "note": "用途和时间已确认",
-      "createdAt": "2026-06-19T11:58:22+08:00"
+      "createdAt": "2026-06-19T12:12:17+08:00"
     },
     {
-      "id": "log-985ea40e",
-      "requestId": "req-1002",
-      "actor": "调度员",
-      "action": "dispatched",
-      "note": "按车型和时间完成派车",
-      "createdAt": "2026-06-19T12:00:19+08:00"
-    },
-    {
-      "id": "log-f512fb4d",
-      "requestId": "req-1002",
-      "actor": "调度员",
-      "action": "completed",
-      "note": "车辆已归还并释放",
-      "createdAt": "2026-06-19T12:00:28+08:00"
+      "id": "log-f6853a23",
+      "requestId": "req-7766a308",
+      "actor": "申请人",
+      "action": "created",
+      "note": "提交租赁用车申请",
+      "createdAt": "2026-06-19T12:18:42+08:00"
     }
   ]
 }

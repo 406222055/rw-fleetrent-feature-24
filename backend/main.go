@@ -176,30 +176,45 @@ func (s *Store) handleOverview(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	overview := map[string]any{
-		"totalRequests": len(s.Requests),
-		"pending":       0,
-		"approved":      0,
-		"dispatched":    0,
-		"completed":     0,
-		"rejected":      0,
-		"availableCars": 0,
-		"busyCars":      0,
-		"maintenanceCars": 0,
-		"vehicleStats":  s.buildVehicleStatsLocked(),
-	}
+	pending, approved, dispatched, completed, rejected := 0, 0, 0, 0, 0
 	for _, req := range s.Requests {
-		overview[req.Status] = overview[req.Status].(int) + 1
+		switch req.Status {
+		case "pending":
+			pending++
+		case "approved":
+			approved++
+		case "dispatched":
+			dispatched++
+		case "completed":
+			completed++
+		case "rejected":
+			rejected++
+		}
 	}
+
+	availableCars, busyCars, maintenanceCars := 0, 0, 0
 	for _, vehicle := range s.Vehicles {
 		switch vehicle.Status {
 		case "available":
-			overview["availableCars"] = overview["availableCars"].(int) + 1
+			availableCars++
 		case "busy":
-			overview["busyCars"] = overview["busyCars"].(int) + 1
+			busyCars++
 		case "maintenance":
-			overview["maintenanceCars"] = overview["maintenanceCars"].(int) + 1
+			maintenanceCars++
 		}
+	}
+
+	overview := map[string]any{
+		"totalRequests":   len(s.Requests),
+		"pending":         pending,
+		"approved":        approved,
+		"dispatched":      dispatched,
+		"completed":       completed,
+		"rejected":        rejected,
+		"availableCars":   availableCars,
+		"busyCars":        busyCars,
+		"maintenanceCars": maintenanceCars,
+		"vehicleStats":    s.buildVehicleStatsLocked(),
 	}
 	writeJSON(w, overview)
 }
@@ -345,7 +360,8 @@ func (s *Store) handleVehicleAction(w http.ResponseWriter, r *http.Request) {
 	}
 	vehicleID, action := parts[2], parts[3]
 	var payload vehicleActionPayload
-	if err := json.NewDecoder(r.Body).Decode(&payload); err == nil {
+	if err := json.NewDecoder(r.Body).Decode(&payload); err != nil {
+		payload = vehicleActionPayload{}
 	}
 
 	s.mu.Lock()
